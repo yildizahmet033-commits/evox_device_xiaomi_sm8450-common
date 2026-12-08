@@ -41,6 +41,9 @@ public class Startup extends BroadcastReceiver {
                 Log.d(TAG, "Applying saved saturation setting...");
                 SaturationUtils.restore(context);
             }, 5000); // Delay of 5 seconds
+            // ColorDisplayService can reset it after unlock, apply once more
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    () -> SaturationUtils.restore(context), 10000);
         }
     }
 }
