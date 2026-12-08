@@ -48,7 +48,7 @@ import org.lineageos.settings.ui.ExpressiveScreen
 import org.lineageos.settings.ui.ExpressiveSliderRow
 import org.lineageos.settings.utils.TileUtils
 
-private const val DEFAULT_SATURATION = 100
+private const val DEFAULT_SATURATION = 200
 
 private val previews = intArrayOf(
     R.drawable.image_preview1,

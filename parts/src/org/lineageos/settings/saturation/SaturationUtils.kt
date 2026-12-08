@@ -17,7 +17,7 @@ import org.lineageos.settings.Constants
 /** Display saturation: stored in the default shared preferences, applied through SurfaceFlinger. */
 object SaturationUtils {
     private const val TAG = "SaturationUtils"
-    private const val DEFAULT = 100
+    private const val DEFAULT = 200
     private const val TRANSACTION_SET_SATURATION = 1022
     private const val INTERFACE = "android.ui.ISurfaceComposer"
 
@@ -37,7 +37,7 @@ object SaturationUtils {
 
     @JvmStatic
     fun apply(value: Int) {
-        val saturation = if (value == DEFAULT) 1.001f else value / 100.0f
+        val saturation = if (value == 100) 1.001f else value / 100.0f
         val surfaceFlinger: IBinder? = ServiceManager.getService("SurfaceFlinger")
         if (surfaceFlinger == null) {
             Log.e(TAG, "SurfaceFlinger service not found")
